@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Management Dashboard
 
-## Getting Started
+A frontend interview assignment built with Next.js App Router, TypeScript, Tailwind CSS, and shadcn/ui.
 
-First, run the development server:
+## Features
+
+- Mock login flow with `localStorage` session state
+- Dashboard with responsive task cards and summary stats
+- Create, edit, and delete tasks
+- Change task status
+- Search tasks by title
+- Filter tasks by status
+- Sort tasks by due date
+- Task persistence in `localStorage`
+- Dark mode with theme toggle and saved preference
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+
+## Setup Steps
+
+1. Clone the repository.
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mock Authentication
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Enter any name on the login page.
+- The app stores login state in `localStorage`.
+- Logout clears the mock session and returns the user to the login page.
 
-## Learn More
+## Design Decisions
 
-To learn more about Next.js, take a look at the following resources:
+- Used the Next.js App Router because it is the current recommended routing approach.
+- Kept authentication mock-only and client-side because the assignment does not require a real backend.
+- Stored task data in `localStorage` so CRUD changes persist across refreshes without a server.
+- Split dashboard UI into reusable task components to keep the code easier to maintain.
+- Used task cards instead of a dense data table to keep the layout more approachable on mobile screens.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Folder Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+  app/
+    dashboard/
+    login/
+  components/
+    tasks/
+    ui/
+  data/
+  lib/
+  types/
+```
 
-## Deploy on Vercel
+### Folder Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/`: route pages and layout
+- `components/tasks/`: reusable task-specific UI
+- `components/ui/`: shadcn/ui building blocks
+- `data/`: starter mock task data
+- `types/`: shared TypeScript types
+- `lib/`: shared utility helpers
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Screenshorts
+
+### Login Page
+
+![Login Page](./screenshorts/login.png)
+
+### Dashboard Overview
+
+![Dashboard Overview](./screenshorts/Dashboard.png)
+
+### Add Task Modal
+
+![Add Task Modal](./screenshorts/Add-task.png)
+
+### Filtered Task View
+
+![Filtered Task View](./screenshorts/Filter.png)
+
+### Dark Mode
+
+![Dark Mode](./screenshorts/login-darkmode.png)
+
+## Future Improvements
+
+- Add pagination for larger task lists
+- Add unit tests for task filtering and CRUD behavior
+- Move mock data handling into a small client-side state layer
